@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novatech | Digital Innovation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f8fc;
+    color: #17213b;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 3px 15px #00000008;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #273d87;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #7356df;
+}
+
+nav a {
+    text-decoration: none;
+    margin: 0 14px;
+    color: #424b62;
+    font-size: 15px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #7356df;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #6650d9;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #4934b6;
+    transform: translateY(-3px);
+}
+
+.hero {
+    min-height: 570px;
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: linear-gradient(120deg,#101b3c,#253c78,#493b91);
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #c2b5ff;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.15;
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    color: #a997ff;
+}
+
+.hero p {
+    color: #d1d7ed;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero .btn {
+    background: #8168f0;
+}
+
+.hero .outline {
+    background: transparent;
+    border: 1px solid #c5baff;
+    margin-left: 12px;
+}
+
+.hero-image {
+    width: 43%;
+    min-height: 340px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#304b9c,#7252ca);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    box-shadow: 0 25px 60px #090e2c66;
+}
+
+.dashboard {
+    width: 100%;
+    padding: 25px;
+    background: #ffffff;
+    color: #202b4a;
+    border-radius: 12px;
+    box-shadow: 0 15px 40px #00000030;
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.dash-boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.dash-card {
+    padding: 20px 12px;
+    background: #f0efff;
+    border-radius: 8px;
+}
+
+.dash-card h3 {
+    color: #6048c8;
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.dash-chart {
+    height: 85px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: linear-gradient(135deg,#e4e0ff,#b6aaff);
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    padding: 12px;
+}
+
+.dash-chart span {
+    width: 12%;
+    background: #624cce;
+    border-radius: 4px 4px 0 0;
+}
+
+
+section {
+    padding: 80px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: #737d95;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: white;
+    padding: 35px 28px;
+    border-radius: 12px;
+    border: 1px solid #e8e9f2;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #394c901a;
+}
+
+.feature-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: #eeebff;
+    color: #6650d9;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    margin-bottom: 14px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: #727b90;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 65px;
+    background: #eeeffb;
+}
+
+.about-visual {
+    flex: 1;
+    min-height: 320px;
+    background: linear-gradient(135deg,#263b7b,#8166dc);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 85px;
+    font-weight: bold;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    margin: 18px 0;
+}
+
+.about-content p {
+    color: #69748a;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.small-tag {
+    color: #7057dc;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+    gap: 25px;
+}
+
+.stat h2 {
+    font-size: 38px;
+    color: #6650d9;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #727b90;
+}
+
+.pricing {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.price-card {
+    padding: 35px 25px;
+    background: white;
+    text-align: center;
+    border: 1px solid #e5e6ef;
+    border-radius: 13px;
+    transition: .3s;
+}
+
+.price-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #394c901a;
+}
+
+.price-card.featured {
+    border: 2px solid #6650d9;
+}
+
+.price-card h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.price {
+    font-size: 38px;
+    color: #6650d9;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.price-card p {
+    color: #727b90;
+    margin: 17px 0;
+}
+
+.price-card .btn {
+    margin-top: 15px;
+}
+
+
+.cta {
+    text-align: center;
+    background: linear-gradient(120deg,#18284f,#5944ad);
+    color: white;
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    color: #d4d8ed;
+    margin-bottom: 28px;
+}
+
+.cta .btn {
+    background: white;
+    color: #4937a5;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #dddfea;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    outline-color: #6650d9;
+}
+
+.contact textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+
+footer {
+    background: #101a35;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #b7c0d7;
+    margin: 8px;
+}
+
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .features,
+    .pricing {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav a {
+        margin: 4px;
+    }
+
+    header .btn {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .features,
+    .pricing,
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .about-content h2,
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .hero .outline {
+        margin: 12px 0 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">NOVA<span>TECH.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Services</a>
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="btn">Let's Talk</a>
+</header>
+
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="tag">INNOVATION • TECHNOLOGY • GROWTH</div>
+
+        <h1>Transform Your Business With <span>Innovation.</span></h1>
+
+        <p>
+            We help ambitious businesses build powerful
+            digital experiences, improve performance and
+            achieve sustainable growth through technology.
+        </p>
+
+        <a href="#contact" class="btn">Get Started →</a>
+        <a href="#about" class="btn outline">Discover More</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="dashboard">
+
+            <div class="dash-top">
+                <span>Business Overview</span>
+                <span></span>
+            </div>
+
+            <div class="dash-boxes">
+                <div class="dash-card">
+                    <small>Total Revenue</small>
+                    <h3>$48.5K</h3>
+                    <small>↑ 12.8%</small>
+                </div>
+
+                <div class="dash-card">
+                    <small>New Clients</small>
+                    <h3>1,240</h3>
+                    <small>↑ 18.4%</small>
+                </div>
+            </div>
+
+            <div class="dash-chart">
+                <span style="height:35%"></span>
+                <span style="height:55%"></span>
+                <span style="height:45%"></span>
+                <span style="height:75%"></span>
+                <span style="height:60%"></span>
+                <span style="height:90%"></span>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section id="features">
+
+    <div class="section-heading">
+        <div class="small-tag">WHAT WE DO</div>
+        <h2>Solutions That Drive Success</h2>
+        <p>Smart technology solutions designed for modern businesses.</p>
+    </div>
+
+    <div class="features">
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Digital Strategy</h3>
+            <p>Build effective digital strategies to achieve your business goals.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⌘</div>
+            <h3>Web Development</h3>
+            <p>Create modern, responsive and high-performance websites.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">↗</div>
+            <h3>Business Growth</h3>
+            <p>Discover opportunities and accelerate your business growth.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <div class="about-visual">
+        NOVA
+    </div>
+
+    <div class="about-content">
+
+        <div class="small-tag">ABOUT OUR COMPANY</div>
+
+        <h2>Building The Future Through Technology</h2>
+
+        <p>
+            NovaTech is a forward-thinking technology startup
+            focused on helping businesses succeed in a
+            rapidly changing digital world.
+        </p>
+
+        <p>
+            We combine creativity, innovation and technology
+            to deliver meaningful solutions that create
+            long-term value.
+        </p>
+
+        <a href="#contact" class="btn">Know More →</a>
+
+    </div>
+
+</section>
+
+
+<section class="stats">
+
+    <div class="stat">
+        <h2>150+</h2>
+        <p>Projects Completed</p>
+    </div>
+
+    <div class="stat">
+        <h2>85+</h2>
+        <p>Happy Clients</p>
+    </div>
+
+    <div class="stat">
+        <h2>12+</h2>
+        <p>Countries Reached</p>
+    </div>
+
+    <div class="stat">
+        <h2>98%</h2>
+        <p>Client Satisfaction</p>
+    </div>
+
+</section>
+
+
+<section id="pricing">
+
+    <div class="section-heading">
+        <div class="small-tag">OUR PLANS</div>
+        <h2>Choose The Right Plan</h2>
+        <p>Flexible solutions for every stage of business.</p>
+    </div>
+
+    <div class="pricing">
+
+        <div class="price-card">
+            <h3>Starter</h3>
+            <div class="price">$19</div>
+            <p>Basic Features</p>
+            <p>Email Support</p>
+            <p>5 Projects</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="price-card featured">
+            <h3>Professional</h3>
+            <div class="price">$49</div>
+            <p>Advanced Features</p>
+            <p>Priority Support</p>
+            <p>20 Projects</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+        <div class="price-card">
+            <h3>Enterprise</h3>
+            <div class="price">$99</div>
+            <p>Premium Features</p>
+            <p>Dedicated Support</p>
+            <p>Unlimited Projects</p>
+            <a href="#contact" class="btn">Get Started</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta">
+
+    <h2>Ready To Take Your Business Further?</h2>
+
+    <p>
+        Let's create something extraordinary together.
+        Your next big opportunity starts here.
+    </p>
+
+    <a href="#contact" class="btn">Start Your Project →</a>
+
+</section>
+
+
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+        <div class="small-tag">GET IN TOUCH</div>
+        <h2>Let's Talk About Your Project</h2>
+        <p>Have an idea? We would love to hear from you.</p>
+    </div>
+
+    <form id="contactForm">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="email" placeholder="Your Email" required>
+
+        <textarea placeholder="Tell us about your project"
+        required></textarea>
+
+        <button type="submit" class="btn">Send Message →</button>
+
+    </form>
+
+</section>
+
+
+<footer>
+
+    <h2>NOVATECH.</h2>
+
+    <p>Innovation Today. Success Tomorrow.</p>
+
+    <p>© 2026 NovaTech. All Rights Reserved.</p>
+
+</footer>
+
+
+
+</body>
+</html>
