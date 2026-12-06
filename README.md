@@ -1,2 +1,2 @@
 # web-mini-project
-web-mini-project
+startup landing page design
